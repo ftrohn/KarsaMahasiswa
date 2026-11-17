@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.karsamahasiswa.KarsaMahasiswaController"
+      spacing="10" prefWidth="400" prefHeight="500"
+      style="-fx-padding: 20;">
+
+    <Label text="KarsaMahasiswa"/>
+
+    <TextField fx:id="namaField" promptText="Nama penawaran"/>
+    <TextField fx:id="deskripsiField" promptText="Deskripsi"/>
+    <TextField fx:id="kategoriField" promptText="Kategori"/>
+    <TextField fx:id="hargaField" promptText="Harga, contoh: 25000"/>
+    <TextField fx:id="kontakField" promptText="Kontak atau Instagram"/>
+
+    <Button text="Tambah" onAction="#tambahProduk"/>
+    <Button text="Hapus Terakhir" onAction="#hapusTerakhir"/>
+
+    <TextArea fx:id="hasilArea" editable="false"
+              wrapText="true" VBox.vgrow="ALWAYS"/>
+
+</VBox>
