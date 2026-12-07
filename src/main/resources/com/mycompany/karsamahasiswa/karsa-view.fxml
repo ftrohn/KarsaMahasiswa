@@ -1,25 +1,105 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.*?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.*?>
 
-<VBox xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.mycompany.karsamahasiswa.KarsaMahasiswaController"
-      spacing="10" prefWidth="400" prefHeight="500"
-      style="-fx-padding: 20;">
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.karsamahasiswa.KarsaMahasiswaController"
+            prefWidth="850" prefHeight="540"
+            style="-fx-background-color: #F4F6F9;">
 
-    <Label text="KarsaMahasiswa"/>
+    <!-- BAGIAN ATAS: JUDUL APLIKASI -->
+    <top>
+        <VBox spacing="2" style="-fx-background-color: #2C3E50; -fx-padding: 15 20;">
+            <Label text="KarsaMahasiswa"
+                   style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Label text="Aplikasi Katalog Produk Kreatif &amp; Jasa Mahasiswa"
+                   style="-fx-text-fill: #BDC3C7; -fx-font-size: 12px;"/>
+        </VBox>
+    </top>
 
-    <TextField fx:id="namaField" promptText="Nama penawaran"/>
-    <TextField fx:id="deskripsiField" promptText="Deskripsi"/>
-    <TextField fx:id="kategoriField" promptText="Kategori"/>
-    <TextField fx:id="hargaField" promptText="Harga, contoh: 25000"/>
-    <TextField fx:id="kontakField" promptText="Kontak atau Instagram"/>
+    <!-- BAGIAN TENGAH: FORM KIRI & TABEL KANAN -->
+    <center>
+        <HBox spacing="15" style="-fx-padding: 15;">
 
-    <Button text="Tambah" onAction="#tambahProduk"/>
-    <Button text="Hapus Terakhir" onAction="#hapusTerakhir"/>
+            <!-- PANEL KIRI: FORM TAMBAH & EDIT -->
+            <VBox spacing="8" prefWidth="280" minWidth="280"
+                  style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #DCDDE1; -fx-border-radius: 5; -fx-background-radius: 5;">
 
-    <TextArea fx:id="hasilArea" editable="false"
-              wrapText="true" VBox.vgrow="ALWAYS"/>
+                <Label fx:id="judulFormLabel" text="Form Penawaran"
+                       style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;"/>
+                <Separator/>
 
-</VBox>
+                <Label text="Jenis Penawaran:" style="-fx-font-size: 12px;"/>
+                <ComboBox fx:id="jenisBox" maxWidth="Infinity" onAction="#cekJenisPenawaran"/>
+
+                <Label text="Nama Penawaran:" style="-fx-font-size: 12px;"/>
+                <TextField fx:id="namaField" promptText="Contoh: Brownies / CleanKost"/>
+
+                <Label text="Kategori:" style="-fx-font-size: 12px;"/>
+                <TextField fx:id="kategoriField" promptText="Contoh: Kuliner / Fashion"/>
+
+                <!-- Kolom ini hanya muncul jika memilih Jasa -->
+                <VBox fx:id="boxLayanan" spacing="4" managed="false" visible="false">
+                    <Label text="Jenis Layanan (Khusus Jasa):" style="-fx-font-size: 12px; -fx-text-fill: #2980B9;"/>
+                    <TextField fx:id="layananField" promptText="Contoh: Kebersihan / Desain Grafis"/>
+                </VBox>
+
+                <Label text="Harga (Rp):" style="-fx-font-size: 12px;"/>
+                <TextField fx:id="hargaField" promptText="Contoh: 25000"/>
+
+                <Label text="Kontak / Instagram:" style="-fx-font-size: 12px;"/>
+                <TextField fx:id="kontakField" promptText="Contoh: @karsamhs"/>
+
+                <Label text="Deskripsi:" style="-fx-font-size: 12px;"/>
+                <TextArea fx:id="deskripsiField" promptText="Keterangan singkat..." prefRowCount="2" wrapText="true"/>
+
+                <!-- TOMBOL AKSI -->
+                <HBox spacing="8" style="-fx-padding: 5 0 0 0;">
+                    <Button fx:id="btnTambah" text="Tambah" onAction="#tambahProduk" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                            style="-fx-background-color: #2980B9; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                    <Button fx:id="btnSimpanEdit" text="Simpan Edit" onAction="#simpanEdit" disable="true" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                            style="-fx-background-color: #F39C12; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                </HBox>
+
+                <Button text="Reset Form" onAction="#resetForm" maxWidth="Infinity"
+                        style="-fx-background-color: #ECF0F1; -fx-text-fill: #2C3E50;"/>
+            </VBox>
+
+            <!-- PANEL KANAN: PENCARIAN & TABEL -->
+            <VBox spacing="10" HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #DCDDE1; -fx-border-radius: 5; -fx-background-radius: 5;">
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Daftar Penawaran"
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="cariField" promptText="Cari nama / kategori..." prefWidth="210" onKeyReleased="#cariProduk"/>
+                </HBox>
+
+                <TableView fx:id="tabelProduk" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="kolomTipe" text="Tipe" prefWidth="65"/>
+                        <TableColumn fx:id="kolomNama" text="Nama" prefWidth="120"/>
+                        <TableColumn fx:id="kolomKategori" text="Kategori" prefWidth="95"/>
+                        <TableColumn fx:id="kolomHarga" text="Harga" prefWidth="85"/>
+                        <TableColumn fx:id="kolomKontak" text="Kontak" prefWidth="95"/>
+                        <TableColumn fx:id="kolomDeskripsi" text="Deskripsi &amp; Layanan" prefWidth="150"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Belum ada data. Silakan tambah penawaran di sebelah kiri."/>
+                    </placeholder>
+                </TableView>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label fx:id="infoLabel" text="Klik baris pada tabel untuk mengedit data."
+                           style="-fx-font-size: 11px; -fx-text-fill: #7F8C8D;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Hapus Terpilih" onAction="#hapusProduk"
+                            style="-fx-background-color: #E74C3C; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                </HBox>
+            </VBox>
+
+        </HBox>
+    </center>
+</BorderPane>
