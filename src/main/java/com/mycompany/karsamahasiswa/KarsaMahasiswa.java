@@ -1,4 +1,3 @@
-
 package com.mycompany.karsamahasiswa;
 
 import java.util.ArrayList;
@@ -48,12 +47,20 @@ public class KarsaMahasiswa {
     }
 
     static void tambahPenawaran() {
-        System.out.println("\nPilih jenis penawaran:");
-        System.out.println("1. Barang atau karya");
-        System.out.println("2. Jasa");
-        System.out.print("Pilihan: ");
-        int jenis = input.nextInt();
-        input.nextLine();
+        int jenis;
+
+        do {
+            System.out.println("\nPilih jenis penawaran:");
+            System.out.println("1. Barang atau karya");
+            System.out.println("2. Jasa");
+            System.out.print("Pilihan: ");
+            jenis = input.nextInt();
+            input.nextLine();
+
+            if (jenis != 1 && jenis != 2) {
+                System.out.println("Pilihan tidak valid! Masukkan angka 1 atau 2.");
+            }
+        } while (jenis != 1 && jenis != 2);
 
         System.out.print("Nama penawaran: ");
         String nama = input.nextLine();
@@ -80,7 +87,7 @@ public class KarsaMahasiswa {
             );
 
             daftarProduk.add(jasaBaru);
-        } else {
+        } else if (jenis == 1) {
             Produk produkBaru = new Produk(
                     nama, deskripsi, kategori, harga, kontak
             );
